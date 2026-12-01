@@ -23,6 +23,10 @@
         />
       </v-card-text>
       <v-card-actions>
+        <v-btn v-if="isSignedIn" text color="error" @click="$emit('deleteAccount')">
+          <v-icon left>mdi-account-remove</v-icon>
+          {{ $t("app.deleteAccount") }}
+        </v-btn>
         <v-spacer></v-spacer>
         <span class="text-caption pr-3" v-if="userType != ''"
           >{{ userType }} Account</span

@@ -34,6 +34,7 @@ const routes = [
   
   { path: '/privacy', component: () => import(/* webpackChunkName: "termsandprivacy" */ '../pages/PrivacyPage.vue') },
   { path: '/terms', component: () => import(/* webpackChunkName: "termsandprivacy" */ '../pages/TermsPage.vue') },
+  { path: '/delete-account', component: () => import(/* webpackChunkName: "termsandprivacy" */ '../pages/DeleteAccountPage.vue') },
   {
     path: '/address/:address',
     name: 'address',

@@ -50,6 +50,11 @@
       <li>Express any concern you have about our use of your data.</li>
     </ul>
     <p>
+      You can also delete your PoolTool account yourself, on the website or in
+      the apps: see
+      <router-link to="/delete-account">Delete your PoolTool account</router-link>.
+    </p>
+    <p>
       <strong>Security</strong> <br />We take precautions to protect your
       information. When you submit sensitive information via the website, your
       information is protected both online and offline.

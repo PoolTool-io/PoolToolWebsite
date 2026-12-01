@@ -201,6 +201,8 @@
             @reloadTranslations="reloadTranslations"
             @loadLocaleMessages="loadTranslations"
             @setCurrency="setCurrency"
+            @deleteAccount="openDeleteAccount"
+            @signIn="login"
           ></router-view>
         </v-container>
         <v-container fluid v-else>
@@ -776,6 +778,46 @@
         </v-card>
       </v-dialog>
 
+      <v-dialog v-model="deleteAccountDialog" max-width="460" :persistent="deleteAccountLoading">
+        <v-card>
+          <v-card-title class="text-h6">{{ $t("app.deleteAccountTitle") }}</v-card-title>
+          <v-card-text>
+            <p>{{ $t("app.deleteAccountIntro") }}</p>
+            <p>{{ $t("app.deleteAccountDeleted") }}</p>
+            <p>{{ $t("app.deleteAccountKept") }}</p>
+            <v-text-field
+              v-model="deleteAccountPassword"
+              :label="$t('app.deleteAccountPassword')"
+              type="password"
+              autocomplete="current-password"
+              :disabled="deleteAccountLoading"
+              @keyup.enter="confirmDeleteAccount"
+            ></v-text-field>
+            <v-alert v-if="deleteAccountError" type="error" dense text>
+              {{ deleteAccountError }}
+            </v-alert>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn text :disabled="deleteAccountLoading" @click="deleteAccountDialog = false">
+              {{ $t("app.cancel") }}
+            </v-btn>
+            <v-btn
+              color="error"
+              :loading="deleteAccountLoading"
+              :disabled="!deleteAccountPassword"
+              @click="confirmDeleteAccount"
+            >
+              {{ $t("app.deleteAccountConfirm") }}
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+
+      <v-snackbar v-model="deleteAccountDoneSnackbar" color="success" timeout="6000">
+        {{ $t("app.deleteAccountDone") }}
+      </v-snackbar>
+
       <v-dialog v-model="isInactive" max-width="290"></v-dialog>
       <v-dialog persistent v-model="reloadPoolTool" width="500">
         <v-card>
@@ -818,6 +860,7 @@ import {
   checkVerification,
   resetPassword as apiResetPassword,
   checkReset,
+  deleteAccount as apiDeleteAccount,
 } from "@/services/api";
 
 //import CatalystPromoMarloweHub from "@/components/CatalystPromo";
@@ -1239,6 +1282,33 @@ export default {
       this.$store.commit("setIsSignedIn", false);
       this.$store.dispatch("unbindUserData");
     },
+    openDeleteAccount: function () {
+      this.deleteAccountPassword = "";
+      this.deleteAccountError = null;
+      this.deleteAccountDialog = true;
+    },
+    confirmDeleteAccount: function () {
+      if (!this.deleteAccountPassword || this.deleteAccountLoading) return;
+      this.deleteAccountLoading = true;
+      this.deleteAccountError = null;
+      apiDeleteAccount(this.userId, this.deleteAccountPassword)
+        .then(() => {
+          this.deleteAccountDialog = false;
+          this.deleteAccountPassword = "";
+          this.addressSignOut();
+          this.deleteAccountDoneSnackbar = true;
+        })
+        .catch((err) => {
+          const status = err.response && err.response.status;
+          this.deleteAccountError =
+            status === 401
+              ? this.$t("app.deleteAccountWrongPassword")
+              : this.$t("app.deleteAccountFailed");
+        })
+        .finally(() => {
+          this.deleteAccountLoading = false;
+        });
+    },
     addressSignIn: function () {
       var self = this;
       self.authLoading = true;
@@ -1384,6 +1454,11 @@ export default {
 
       enableLogins: true,
       authLoading: false,
+      deleteAccountDialog: false,
+      deleteAccountPassword: "",
+      deleteAccountLoading: false,
+      deleteAccountError: null,
+      deleteAccountDoneSnackbar: false,
       confirmcode: null,
       loginalertcolor: "info",
       loginalertmessage: null,

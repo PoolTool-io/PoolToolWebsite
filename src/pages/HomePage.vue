@@ -146,6 +146,7 @@
             :nightmode="true"
             @loadLocaleMessages="loadLocaleMessages"
             @setCurrency="setCurrency"
+            @deleteAccount="$emit('deleteAccount')"
           />
         </v-tab-item>
       </v-tabs-items>
