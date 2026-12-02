@@ -144,6 +144,7 @@ Endpoints use `user_id` in the path. The client should use the `user_id` returne
 | PUT | `/api/user/{user_id}/settings` | Update settings/favorites. Body: `{ "settings": {...}, "favorites": ["pool_id", ...] }` (both optional). |
 | POST | `/api/user/{user_id}/favorites` | Add favorite. Body: `{ "pool_id": "<pool_id>" }`. |
 | DELETE | `/api/user/{user_id}/favorites/{pool_id}` | Remove favorite. |
+| DELETE | `/api/user/{user_id}` | Delete the account and its data. Body: `{ "password": "<password>" }`. 200 `{ "success": true }`; 401 wrong password; 403 not the token's user, or an administrator account; 404 unknown user. Removes tokens, addresses, claimed pools, settings and favorites, verification and password reset requests, API keys. Alert subscriptions belong to the device token: clients should call `POST /api/fcm/unregister` themselves if they want those gone too. |
 
 ### 2.7 Translations / i18n
 

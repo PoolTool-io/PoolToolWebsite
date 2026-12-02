@@ -86,6 +86,10 @@ export function removeFavorite(userId, poolId) {
   return api.delete(`/api/user/${userId}/favorites/${poolId}`);
 }
 
+export function deleteUserAccount(userId, password) {
+  return api.delete(`/api/user/${userId}`, { data: { password } });
+}
+
 // ── Pools ─────────────────────────────────────────────
 
 export function getPools() {
