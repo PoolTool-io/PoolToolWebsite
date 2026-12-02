@@ -38,6 +38,11 @@
       privacy policy.
     </p>
     <p>
+      <strong>Account deletion</strong> <br />If you created a PoolTool account,
+      you can delete it and the data we store for it from the mobile apps or at
+      <router-link to="/delete-account">pooltool.io/delete-account</router-link>.
+    </p>
+    <p>
       <strong>Your Access to and Control Over Information</strong> <br />You may
       opt out of any future contacts from us at any time. You can do the
       following at any time by contacting us via the email address given on our
