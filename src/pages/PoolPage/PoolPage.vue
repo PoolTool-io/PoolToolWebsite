@@ -101,7 +101,7 @@ export default {
         metadataHash: "",
         description: "",
         metadataUrl: "",
-        mdLastCheck: "",
+        mdLastCheck: null,
         homePage: "",
         delegatorCount: "",
         public_note: "",
